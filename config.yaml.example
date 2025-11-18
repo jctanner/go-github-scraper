@@ -1,0 +1,44 @@
+# Example configuration file for go-github-scraper
+# Copy this to ~/.go-github-scraper.yaml and customize
+
+github:
+  # GitHub API URL (use for GitHub Enterprise)
+  url: "https://api.github.com"
+  
+  # GitHub API token (required)
+  # Can reference environment variable with ${GITHUB_TOKEN}
+  token: "${GITHUB_TOKEN}"
+
+cache:
+  # Directory for storing cached data
+  directory: ".data"
+  
+  # Compression (future feature)
+  compression: false
+
+scraper:
+  # Number of concurrent workers for fetching
+  workers: 4
+  
+  # Items per API page (max 100)
+  per_page: 100
+  
+  # Keep this many requests in reserve before waiting for rate limit reset
+  rate_limit_buffer: 100
+  
+  # Number of retry attempts for failed requests
+  retry_attempts: 3
+  
+  # Retry backoff strategy: exponential or linear
+  retry_backoff: "exponential"
+  
+  # Whether to include CI/workflow data by default
+  include_ci: false
+
+logging:
+  # Log level: debug, info, warn, error
+  level: "info"
+  
+  # Log format: text or json
+  format: "text"
+
